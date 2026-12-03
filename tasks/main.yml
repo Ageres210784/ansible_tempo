@@ -50,7 +50,7 @@
   when:
     - tempo_swarm_cluster
     - tempo_swarm_manager is defined
-  delegate_to: "{{ tempo_swarm_manager }}"
+  delegate_to: "{{ tempo_swarm_manager | default(omit) }}"
   block:
     - name: Ensure pip installation
       ansible.builtin.package:
